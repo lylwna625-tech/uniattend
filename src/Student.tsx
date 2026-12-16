@@ -132,12 +132,21 @@ export default function Student({ userId }: { userId: string }) {
     setTimeout(async () => {
       try {
         qr.current = new Html5Qrcode('reader');
-        await qr.current.start(
-          { facingMode: 'environment' },
-          { fps: 10, qrbox: 240 },
-          onScan,
-          () => {},
-        );
+        try {
+          await qr.current.start(
+            { facingMode: 'environment' },
+            { fps: 10, qrbox: 240 },
+            onScan,
+            () => {},
+          );
+        } catch (e1) {
+          await qr.current.start(
+            { facingMode: 'user' },
+            { fps: 10, qrbox: 240 },
+            onScan,
+            () => {},
+          );
+        }
       } catch (e: any) {
         setScanning(false);
         setResult('تعذر تشغيل الكاميرا: ' + (e && e.message ? e.message : e));
@@ -185,7 +194,27 @@ export default function Student({ userId }: { userId: string }) {
           إلغاء
         </button>
       )}
-      <div id="reader" style={{ width: '100%' }}></div>
+      <div id="reader" style={{ width: '100%', minHeight: scanning ? 300 : 0 }}></div>
+      <label style={{ display: 'block', margin: '6px 0' }}>
+        أو اختاري صورة رمز QR من المعرض
+        <input
+          type="file"
+          accept="image/*"
+          style={{ display: 'block', marginTop: 6 }}
+          onChange={async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+              const scanner = new Html5Qrcode('reader-file');
+              const text = await scanner.scanFile(f, false);
+              await checkIn(text);
+            } catch (err: any) {
+              setResult('تعذر قراءة الرمز من الصورة: ' + (err && err.message ? err.message : err));
+            }
+          }}
+        />
+      </label>
+      <div id="reader-file" style={{ display: 'none' }}></div>
       <input
         style={inp}
         placeholder="أو الصقي رمز الحضور هنا إذا تعذرت الكاميرا"
