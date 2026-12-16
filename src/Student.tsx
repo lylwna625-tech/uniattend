@@ -135,14 +135,14 @@ export default function Student({ userId }: { userId: string }) {
         try {
           await qr.current.start(
             { facingMode: 'environment' },
-            { fps: 10, qrbox: 240 },
+            { fps: 15, qrbox: { width: 280, height: 280 }, aspectRatio: 1.0, disableFlip: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
             onScan,
             () => {},
           );
         } catch (e1) {
           await qr.current.start(
             { facingMode: 'user' },
-            { fps: 10, qrbox: 240 },
+            { fps: 15, qrbox: { width: 280, height: 280 }, aspectRatio: 1.0, disableFlip: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
             onScan,
             () => {},
           );
