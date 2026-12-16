@@ -135,14 +135,14 @@ export default function Student({ userId }: { userId: string }) {
         try {
           await qr.current.start(
             { facingMode: 'environment' },
-            { fps: 15, qrbox: { width: 280, height: 280 }, aspectRatio: 1.0, disableFlip: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
+            { fps: 15, qrbox: (w: number, h: number) => { const side = Math.floor(Math.min(w, h) * 0.9); return { width: side, height: side }; }, aspectRatio: 1.0, disableFlip: false, videoConstraints: { width: { ideal: 1920 }, height: { ideal: 1080 } }, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
             onScan,
             () => {},
           );
         } catch (e1) {
           await qr.current.start(
             { facingMode: 'user' },
-            { fps: 15, qrbox: { width: 280, height: 280 }, aspectRatio: 1.0, disableFlip: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
+            { fps: 15, qrbox: (w: number, h: number) => { const side = Math.floor(Math.min(w, h) * 0.9); return { width: side, height: side }; }, aspectRatio: 1.0, disableFlip: false, videoConstraints: { width: { ideal: 1920 }, height: { ideal: 1080 } }, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
             onScan,
             () => {},
           );
